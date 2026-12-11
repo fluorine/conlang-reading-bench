@@ -9,11 +9,12 @@
   <meta name="description" content="How well can AI models follow stories in invented languages? Explore reproducible conlang comprehension results and English controls.">
   <title>Conlang Reading Bench · Results</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <script defer src="tier3-results.js?v=4"></script>
   <script defer src="tier4-results.js?v=2"></script>
   <script defer src="tier5-results.js?v=1"></script>
-  <script defer src="accuracy-plot.js?v=26"></script>
+  <script defer src="tier6-results.js?v=1"></script>
+  <script defer src="accuracy-plot.js?v=27"></script>
   <script defer src="tier5-ladder.js?v=2"></script>
   <script defer src="motion.js?v=1"></script>
 </head>
@@ -98,8 +99,20 @@
           <label><input type="checkbox" value="minimal" checked> Conlang score</label>
           <label><input type="checkbox" value="english" checked> English control</label>
         </fieldset>
-        <div class="tier-tabs" role="tablist" aria-label="Story tier"><button type="button" role="tab" data-tier="two" aria-controls="tier-plot" aria-selected="false" tabindex="-1">Tier 1 · Two transfers</button><button type="button" role="tab" data-tier="four" aria-controls="tier-plot" aria-selected="false" tabindex="-1">Tier 2 · Four transfers</button><button type="button" role="tab" data-tier="research" aria-controls="tier-plot" aria-selected="false" tabindex="-1">Tier 3 · Exploratory</button><button type="button" role="tab" data-tier="tier4" aria-controls="tier-plot" aria-selected="false" tabindex="-1">Tier 4 · Longer stories</button><button type="button" role="tab" data-tier="tier5" aria-controls="tier-plot" aria-selected="true" tabindex="0">Tier 5 · Rules revealed</button></div>
+        <div class="tier-tabs" role="tablist" aria-label="Story tier">
+          <button type="button" role="tab" data-tier="two" aria-controls="tier-plot" aria-selected="false" tabindex="-1">Tier 1 · Two transfers</button>
+          <button type="button" role="tab" data-tier="four" aria-controls="tier-plot" aria-selected="false" tabindex="-1">Tier 2 · Four transfers</button>
+          <button type="button" role="tab" data-tier="research" aria-controls="tier-plot" aria-selected="false" tabindex="-1">Tier 3 · Exploratory</button>
+          <button type="button" role="tab" data-tier="tier4" aria-controls="tier-plot" aria-selected="false" tabindex="-1">Tier 4 · Longer stories</button>
+          <button type="button" role="tab" data-tier="tier5" aria-controls="tier-plot" aria-selected="false" tabindex="-1">Tier 5 · Rules revealed</button>
+          <button type="button" role="tab" data-tier="tier6" aria-controls="tier-plot" aria-selected="true" tabindex="0">Tier 6 · Linked relays</button>
+        </div>
       </div>
+      <figure class="chart efficiency" id="efficiency" hidden>
+        <figcaption><h3>Correct answers per 1,000 tokens</h3><p>Conlang only · Higher is better</p></figcaption>
+        <div id="efficiency-bars"></div>
+        <p class="chart-note">Counts the prompt and all output, including reasoning and unfinished attempts. Both models had up to 5,120 output tokens per story. English is scored separately.</p>
+      </figure>
       <figure class="chart scatter" id="tier-plot">
         <figcaption id="scatter-label">Accuracy (% correct)</figcaption>
         <div class="legend scatter-key"><span class="minimal"><i aria-hidden="true"></i>Conlang score</span><span class="english"><i aria-hidden="true"></i>English control</span></div>
@@ -112,6 +125,7 @@
         <p class="chart-note" id="research-note" hidden>The test requires inferring a new grammar. On these 48 stories, choosing the last name mentioned scores 31.25%; random choice among suffix-blind possibilities has 18.8% expected accuracy. Scores use the final JSON answer array, even when reasoning comes first. Select a point to see the original strict score, output-format compliance and capped responses. <a href="https://github.com/fluorine/conlang-reading-bench/blob/main/reports/FINAL-ARRAY-REGRADE.md">See how results were regraded</a>.</p>
         <p class="chart-note" id="tier4-note" hidden>Each story has 30 transfers and four questions. The conlang score uses no disclosed suffix meanings; English is a separate control. All models are regraded from the final JSON answer array. Select a point for the original strict score and format compliance. Scores are provisional. <a href="https://github.com/fluorine/conlang-reading-bench/blob/main/reports/FINAL-ARRAY-REGRADE.md">See the regrade and limitations</a>.</p>
         <p class="chart-note" id="tier5-note" hidden>Each story has six questions, asked again at every stage as one more grammar rule is revealed. On these stories, the strongest shortcut reader scores 27.8%. Refused and capped responses count as wrong. <a href="#tier5-research">See accuracy at each stage</a>.</p>
+        <p class="chart-note" id="tier6-note" hidden>Each question names three possible people. Guessing uniformly would average 33.3%. <a href="#tier6-research">How linked relays work</a>.</p>
         <label class="scale-check"><input type="checkbox" id="plot-scale"> Logarithmic scale</label>
       </figure>
     </section>
@@ -149,6 +163,13 @@
         <details class="ladder-table"><summary>Show the data as a table</summary><table></table></details>
       </figure>
       <p><a class="text-link" href="https://github.com/fluorine/conlang-reading-bench/blob/main/reports/TIER5-PROGRESSIVE-RULES-DESIGN.md">See the design, calibration and limitations</a></p>
+    </section>
+    <section class="method" id="tier6-research" aria-labelledby="tier6-heading">
+      <h2 id="tier6-heading">Tier 6 · <em>Linked relays.</em></h2>
+      <p class="settings">Ada sends a key through Bo to Cy. In the next sentence, Bo’s identity changes which word endings mark the sender, courier and recipient. Can a model infer those rules from 12 examples and apply them to new combinations of objects and verbs?</p>
+      <p class="settings">Each of four invented languages has six questions. A checker tries all 7,776 possible grammars and keeps a story only if exactly one fits. English gives the roles directly. Both models scored 36/36 on a simpler pilot without the link between sentences. The graph shows only the linked version.</p>
+      <p class="settings">On the three conlang stories both finished, they each scored 18/18. Astra used 2,412 output tokens and Terra used 7,625, including reasoning. Terra ran out of tokens on the fourth story. Four stories are too few to establish a ranking.</p>
+      <p><a class="text-link" href="https://github.com/fluorine/conlang-reading-bench/blob/main/reports/TIER6.md">See the paired results, cost and replication steps</a></p>
     </section>
     <section class="method" id="method" aria-labelledby="method-heading">
       <p class="eyebrow"><span class="rule"></span> The method</p>

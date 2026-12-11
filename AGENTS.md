@@ -28,6 +28,10 @@ Copy a completed bundle to `results/<canonical-suite>/<unique-run-id>.json`. For
 
 Regenerate the checked index with `python -m conlang verify-results --index reports/index.json`. Commit the bundle and updated index on a branch in your fork, push, and open a results PR. Include the model revision, settings, measured cost or unknown billing status, and linked prior run if applicable. Include only benchmark responses and reproducibility metadata. CI checks coverage and recomputes scores from submitted responses with the base revision's code, using no API keys. The CI artifact is the independently regraded index. An independent rerun link is a contributor declaration that maintainers check against timestamps, provenance and new raw responses. CI regrading verifies arithmetic; it cannot attest that a remote provider produced a submitted transcript.
 
+## Tier 6 relay comparisons
+
+Use the [Tier 6 protocol](reports/TIER6.md) on the current checkout. Regrade both studies offline with `python -m experiments.build_tier6_site --check`. For a new paid comparison, estimate the requested variant first, use a new output directory and keep capped stories in the denominator. Report coverage and the common completed subset alongside the primary score. Never pool the pilot and linked variants.
+
 ## Project maps for the maintainer workspace
 
 Follow the workspace's project-map instructions when its custom agent and configuration are available. Keep local dashboards under the ignored `.project-map/` directory. Refresh after milestones. A public contributor can reproduce, compare or submit results using the CLI alone.

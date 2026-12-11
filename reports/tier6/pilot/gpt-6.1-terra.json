@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "suite_sha256": "711f41b072811926b2cf3ceedea7450359875a69bca3506f256a85834a4af849",
+    "model": "gpt-6.1-terra",
+    "effort": "high",
+    "caps": {
+      "minimal": 5120,
+      "english": 1024
+    },
+    "rates": [
+      1,
+      5
+    ],
+    "provider": "OpenAI Chat Completions"
+  },
+  "responses": {
+    "63101/minimal": {
+      "raw": "[\"Eli\",\"Cy\",\"Ada\",\"Ada\",\"Bo\",\"Eli\"]",
+      "usage": {
+        "prompt_tokens": 433,
+        "completion_tokens": 1021,
+        "total_tokens": 1454,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 991,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "finish_reason": "stop",
+      "started": "2026-12-11T23:06:28.084145+00:00",
+      "prompt_hash": "991ea5665b047f18ea24c4d91da2c242fecb075636f21a03da91ad85adc54f7f"
+    },
+    "63101/english": {
+      "raw": "[\"Eli\", \"Cy\", \"Ada\", \"Ada\", \"Bo\", \"Eli\"]",
+      "usage": {
+        "prompt_tokens": 277,
+        "completion_tokens": 23,
+        "total_tokens": 300,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "finish_reason": "stop",
+      "started": "2026-12-11T23:06:46.342070+00:00",
+      "prompt_hash": "264fef8eba5f52823dafd5988ed348905aa1d9cea9e006838c730127399a6ff8"
+    },
+    "63102/minimal": {
+      "raw": "[\"Cy\", \"Dee\", \"Eli\", \"Eli\", \"Bo\", \"Dee\"]",
+      "usage": {
+        "prompt_tokens": 433,
+        "completion_tokens": 851,
+        "total_tokens": 1284,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 814,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "finish_reason": "stop",
+      "started": "2026-12-11T23:06:48.191500+00:00",
+      "prompt_hash": "0fdfe8845db6fc4244ebd33ca41318d54b4e972311e91256fa02b56e1b761b57"
+    },
+    "63102/english": {
+      "raw": "[\"Cy\", \"Dee\", \"Eli\", \"Eli\", \"Bo\", \"Dee\"]",
+      "usage": {
+        "prompt_tokens": 279,
+        "completion_tokens": 46,
+        "total_tokens": 325,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 15,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "finish_reason": "stop",
+      "started": "2026-12-11T23:06:59.706496+00:00",
+      "prompt_hash": "8ec56ef4760b87039fa51e6a1c52e2facafe787390e7da7bfad69b2d071b5da3"
+    },
+    "63103/minimal": {
+      "raw": "[\"Dee\", \"Bo\", \"Fay\", \"Ada\", \"Cy\", \"Dee\"]",
+      "usage": {
+        "prompt_tokens": 433,
+        "completion_tokens": 708,
+        "total_tokens": 1141,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 672,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "finish_reason": "stop",
+      "started": "2026-12-11T23:07:01.410296+00:00",
+      "prompt_hash": "6eb712260efbf3c4d9fdc6d02bee6e6ec3e648110563fba48b1e9ce22346c059"
+    },
+    "63103/english": {
+      "raw": "[\"Dee\", \"Bo\", \"Fay\", \"Ada\", \"Cy\", \"Dee\"]",
+      "usage": {
+        "prompt_tokens": 276,
+        "completion_tokens": 43,
+        "total_tokens": 319,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 13,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "finish_reason": "stop",
+      "started": "2026-12-11T23:07:10.605855+00:00",
+      "prompt_hash": "2ea9c9e24742586c3460e68ddba840b7f768bf06afc43afbcb88fe435f4529c9"
+    },
+    "63104/minimal": {
+      "raw": "[\"Bo\", \"Ada\", \"Bo\", \"Cy\", \"Dee\", \"Cy\"]",
+      "usage": {
+        "prompt_tokens": 433,
+        "completion_tokens": 588,
+        "total_tokens": 1021,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 554,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "finish_reason": "stop",
+      "started": "2026-12-11T23:07:12.060142+00:00",
+      "prompt_hash": "ca1bf8c9dfb5c56e11d2a62c95d053b6d3cf0a34876c80bb263b5a78acdd64d5"
+    },
+    "63104/english": {
+      "raw": "[\"Bo\", \"Ada\", \"Bo\", \"Cy\", \"Dee\", \"Cy\"]",
+      "usage": {
+        "prompt_tokens": 277,
+        "completion_tokens": 70,
+        "total_tokens": 347,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 42,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "finish_reason": "stop",
+      "started": "2026-12-11T23:07:21.309095+00:00",
+      "prompt_hash": "d290e37f9cb4cbd3d50b962d504f84e80e278597ece97dd07d5a12f000d96aee"
+    },
+    "63105/minimal": {
+      "raw": "[\"Cy\", \"Fay\", \"Dee\", \"Fay\", \"Ada\", \"Dee\"]",
+      "usage": {
+        "prompt_tokens": 433,
+        "completion_tokens": 716,
+        "total_tokens": 1149,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 679,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "finish_reason": "stop",
+      "started": "2026-12-11T23:07:23.305829+00:00",
+      "prompt_hash": "13cbb55fefd0cb0a59ad8314e6ddadc0c20c5fdd3acc727d693a397a07fc00c2"
+    },
+    "63105/english": {
+      "raw": "[\"Cy\", \"Fay\", \"Dee\", \"Fay\", \"Ada\", \"Dee\"]",
+      "usage": {
+        "prompt_tokens": 273,
+        "completion_tokens": 51,
+        "total_tokens": 324,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 20,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "finish_reason": "stop",
+      "started": "2026-12-11T23:07:36.008327+00:00",
+      "prompt_hash": "84a3f7c52c110ca3b9cccdc6e44869a9b4ad175446b4ec776cffbf264d1ab822"
+    },
+    "63106/minimal": {
+      "raw": "[\"Dee\", \"Bo\", \"Cy\", \"Eli\", \"Ada\", \"Bo\"]",
+      "usage": {
+        "prompt_tokens": 433,
+        "completion_tokens": 605,
+        "total_tokens": 1038,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 570,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "finish_reason": "stop",
+      "started": "2026-12-11T23:07:39.888393+00:00",
+      "prompt_hash": "647025580ef3ad7d0d189d3c53558143d8eaee84f4516f9fb6b9cba7b495d875"
+    },
+    "63106/english": {
+      "raw": "[\"Dee\", \"Bo\", \"Cy\", \"Eli\", \"Ada\", \"Bo\"]",
+      "usage": {
+        "prompt_tokens": 278,
+        "completion_tokens": 52,
+        "total_tokens": 330,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 23,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "model": "gpt-6.1-terra",
+      "finish_reason": "stop",
+      "started": "2026-12-11T23:07:50.367774+00:00",
+      "prompt_hash": "6ad7a91b1b64c9353cf2cddd7c3466edce6e44dc9a2b829696ec4b0f93232e77"
+    }
+  }
+}

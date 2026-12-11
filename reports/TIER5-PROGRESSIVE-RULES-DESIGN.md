@@ -1,6 +1,6 @@
 # Proposed Tier 5: progressive rule disclosure over a richer grammar
 
-**Status: generator and offline checks built.** No runner, manifests or model runs exist yet. Tier 5 will be a new comparison group. Do not mix its scores with earlier tiers.
+**Status update.** Tier 5 now has a [runner](../experiments/run_tier5_probes.py) and [published results](../docs/tier5-results.js). Haiku low covered 48 stories and Sonnet low covered the first eight. Compare models on their shared stories. The following text records the original design.
 
 ## Why a new tier
 

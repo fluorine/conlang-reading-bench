@@ -11,7 +11,7 @@ class Element {
   addEventListener(type, handler) { this.listeners[type] = handler; }
   focus() {}
 }
-const tabs = ['two', 'four', 'research', 'tier4', 'tier5'].map(tier => Object.assign(new Element(), { dataset: { tier } }));
+const tabs = ['two', 'four', 'research', 'tier4', 'tier5', 'tier6'].map(tier => Object.assign(new Element(), { dataset: { tier } }));
 const checks = ['minimal', 'english'].map(value => Object.assign(new Element(), { value, checked: true }));
 const conditions = new Element();
 conditions.querySelectorAll = selector => selector === 'input:checked' ? checks.filter(c => c.checked) : checks;
@@ -23,8 +23,9 @@ const keyItems = { '.minimal': new Element(), '.english': new Element() };
 const key = new Element(); key.querySelector = selector => keyItems[selector];
 const modelKey = new Element();
 const inner = { '.scatter-grid': grid, '.scatter-detail': detail, '#scatter-note': note,
+                '#efficiency': new Element(), '#efficiency-bars': new Element(),
                 '.scatter-key': key, '#scatter-label': new Element(), '#scatter-model-key': modelKey,
-                '#condition-description': new Element(), '#research-note': new Element(), '#tier4-note': new Element(), '#tier5-note': new Element() };
+                '#condition-description': new Element(), '#research-note': new Element(), '#tier4-note': new Element(), '#tier5-note': new Element(), '#tier6-note': new Element() };
 const plot = Object.assign(new Element(), { querySelector: selector => inner[selector], hidden: true });
 const document = {
   querySelector: selector => ({ '#accuracy-overview': plot, '#plot-conditions': conditions, '#plot-scale': scale })[selector],
@@ -37,10 +38,26 @@ const context = vm.createContext({ document, localStorage, Intl, Date, Math });
 vm.runInContext(fs.readFileSync('docs/tier3-results.js', 'utf8'), context);
 vm.runInContext(fs.readFileSync('docs/tier4-results.js', 'utf8'), context);
 vm.runInContext(fs.readFileSync('docs/tier5-results.js', 'utf8'), context);
+vm.runInContext(fs.readFileSync('docs/tier6-results.js', 'utf8'), context);
 vm.runInContext(fs.readFileSync('docs/accuracy-plot.js', 'utf8'), context);
 assert.equal(plot.hidden, false);
-assert.equal(tabs[4].attrs['aria-selected'], 'true');
 let columns = () => grid.children.filter(child => child.className === 'scatter-column');
+assert.equal(tabs[5].attrs['aria-selected'], 'true');
+assert.equal(columns().length, 2);
+assert.match(modelKey.children[0].textContent, /Terra \(high\)/);
+assert.match(modelKey.children[1].textContent, /Astra \(high\)/);
+assert.deepEqual(inner['#efficiency-bars'].children.map(row => row.children[1].textContent), ['1.19', '4.22']);
+checks[0].checked = false;
+conditions.listeners.change();
+assert.equal(inner['#efficiency'].hidden, true);
+checks[0].checked = true;
+conditions.listeners.change();
+assert.equal(inner['#efficiency'].hidden, false);
+columns()[1].children.find(child => child.className === 'scatter-point minimal').listeners.click();
+assert.match(detail.textContent, /4 stories · 100.00% \(24\/24\).*output tokens.*reasoning/);
+tabs[4].listeners.click();
+assert.equal(inner['#tier6-note'].hidden, true);
+assert.equal(inner['#efficiency'].hidden, true);
 assert.equal(columns().length, vm.runInContext('tier5Research.models.length', context));
 assert.equal(inner['#tier5-note'].hidden, false);
 assert.equal(inner['#tier4-note'].hidden, true);
@@ -117,6 +134,7 @@ const reloaded = vm.createContext({ document, localStorage, Intl, Date, Math });
 vm.runInContext(fs.readFileSync('docs/tier3-results.js', 'utf8'), reloaded);
 vm.runInContext(fs.readFileSync('docs/tier4-results.js', 'utf8'), reloaded);
 vm.runInContext(fs.readFileSync('docs/tier5-results.js', 'utf8'), reloaded);
+vm.runInContext(fs.readFileSync('docs/tier6-results.js', 'utf8'), reloaded);
 vm.runInContext(fs.readFileSync('docs/accuracy-plot.js', 'utf8'), reloaded);
 assert.equal(tabs[0].attrs['aria-selected'], 'true');
 assert.equal(scale.checked, true);

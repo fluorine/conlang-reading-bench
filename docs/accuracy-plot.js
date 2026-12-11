@@ -46,7 +46,7 @@ const capacityOrder = [
   "GPT-4o mini (default)", "GPT-4.1 mini (default)", "GPT-5.4 nano (default)",
   "GPT-6 Luna (low)", "GPT-6 Luna (medium)", "Claude Haiku 5.5 (low)",
   "GPT-6 Sol (low)", "Claude Sonnet 5.5 (low)", "Claude Sonnet 5.5 (high)",
-  "GPT-6.1 Terra (medium)"
+  "GPT-6.1 Terra (medium)", "GPT-6.1 Terra (high)", "GPT-6.3 Astra (high)"
 ];
 function capacityRank(name) {
   const index = capacityOrder.indexOf(name);
@@ -68,6 +68,37 @@ const legend = plot.querySelector(".scatter-key");
 const modelKey = plot.querySelector("#scatter-model-key");
 const conditionNames = { minimal: "Conlang score", english: "English control" };
 
+function showEfficiency(series) {
+  const container = plot.querySelector("#efficiency");
+  container.hidden = !series;
+  if (!series) return;
+  const bars = plot.querySelector("#efficiency-bars");
+  bars.replaceChildren();
+  const maximum = Math.max(1, ...series.map(model => model.details.minimal.perThousand));
+  for (const model of series) {
+    const data = model.details.minimal;
+    const row = document.createElement("div");
+    row.className = "efficiency-row";
+    const label = document.createElement("strong");
+    label.textContent = model.shortName;
+    const value = document.createElement("strong");
+    value.textContent = data.perThousand.toFixed(2);
+    const track = document.createElement("span");
+    track.className = "track";
+    const bar = document.createElement("i");
+    bar.style.width = (100 * data.perThousand / maximum) + "%";
+    track.append(bar);
+    const info = document.createElement("small");
+    info.textContent = `${data.correct}/${tier6Research.questions} correct · ${(data.input + data.output).toLocaleString("en-US")} tokens · ${data.capped} capped`;
+    if (data.perThousandOutput !== null) info.textContent += ` · ${data.perThousandOutput.toFixed(2)} correct per 1,000 output tokens`;
+    row.append(label);
+    row.append(value);
+    row.append(track);
+    row.append(info);
+    bars.append(row);
+  }
+}
+
 function render() {
   grid.replaceChildren();
   modelKey.replaceChildren();
@@ -75,19 +106,22 @@ function render() {
   const isResearch = tier === "research";
   const isTier4 = tier === "tier4";
   const isTier5 = tier === "tier5";
-  const isExperimental = isResearch || isTier4 || isTier5;
-  const series = isTier5 ? tier5Research.models.slice() : isTier4 ? tier4Research.models.slice()
+  const isTier6 = tier === "tier6";
+  const isExperimental = isResearch || isTier4 || isTier5 || isTier6;
+  const series = isTier6 ? tier6Research.models.slice()
+    : isTier5 ? tier5Research.models.slice() : isTier4 ? tier4Research.models.slice()
     : isResearch ? tier3Research.models.slice() : null;
   if (series) series.sort(capacityCompare);
   const dense = Boolean(series && series.length > 5);
   modelKey.hidden = false;
   modelKey.classList.toggle("compact-only", false);
-  const questionCount = isResearch ? 48 : isFour || isTier4 ? 192 : 96;
-  const storyCount = isExperimental ? 48 : questionCount / 4;
+  const questionCount = isTier6 ? tier6Research.questions : isResearch ? 48 : isFour || isTier4 ? 192 : 96;
+  const storyCount = isTier6 ? tier6Research.stories : isExperimental ? 48 : questionCount / 4;
   const activeModels = isExperimental ? series.map(model => model.name) : models;
   const activeShortNames = isExperimental ? series.map(model => model.shortName) : shortNames;
   const activeDates = isExperimental ? series.map(model => model.releaseDate) : releaseDates;
   const selected = Array.from(conditions.querySelectorAll("input:checked"), input => input.value);
+  showEfficiency(isTier6 && selected.includes("minimal") ? series : null);
   const both = selected.length === 2;
   const logarithmic = scale.checked;
   const position = value => logarithmic ? 100 * (Math.log10(value) - 1) : value;
@@ -99,7 +133,10 @@ function render() {
     legend.querySelector("." + key).hidden = !selected.includes(key);
   }
   detail.textContent = selected.length ? "Select a point to see its score and output-format details." : "Choose a reading condition to show scores.";
-  note.textContent = isTier5
+  if (isTier6 && selected.length) detail.textContent = "Select a point for the exact score, tokens and estimated cost.";
+  note.textContent = isTier6
+    ? "Terra reached the 5,120-token limit on one conlang story and returned no answers. That accounts for the entire gap. Both models scored 18/18 on the other three stories and 24/24 in English."
+    : isTier5
     ? "Rules are revealed one at a time over 8 stages; the score is the mean accuracy across all stages. Haiku ran all 48 held-out stories and Sonnet the first 8, so Sonnet's interval is wide. Results are provisional and cannot be compared directly across tiers."
     : isTier4
     ? "48 longer stories per configuration, four questions each. Scores use the final JSON array; extra preceding text is allowed. Fresh contexts; results are provisional and cannot be compared directly across tiers."
@@ -108,7 +145,9 @@ function render() {
     : isFour
     ? "48 four-transfer stories per model. Luna used low reasoning with a 2,048-token cap."
     : "24 reference stories per model. Luna used low reasoning with a 512-token cap.";
-  plot.querySelector("#condition-description").textContent = isTier5
+  plot.querySelector("#condition-description").textContent = isTier6
+    ? "The conlang score measures how often a model identifies the right person in a new two-line relay. English is a separate control."
+    : isTier5
     ? "The conlang score is the mean accuracy over all disclosure stages, from no rules to every rule. English is a separate control. Select a point for its score."
     : isTier4
     ? "The conlang score is correct answers with no disclosed suffix meanings. English is a separate control. Select a point for its score."
@@ -118,6 +157,7 @@ function render() {
   plot.querySelector("#research-note").hidden = !isResearch;
   plot.querySelector("#tier4-note").hidden = !isTier4;
   plot.querySelector("#tier5-note").hidden = !isTier5;
+  plot.querySelector("#tier6-note").hidden = !isTier6;
 
   for (const value of ticks) {
     const tick = document.createElement("div");
@@ -186,7 +226,11 @@ function render() {
       const count = Math.round(result * questionCount / 100);
       const name = model;
       let message = `${name} · ${activeDates[i]} · ${conditionNames[key]} · ${storyCount} stories · ${(result + 1e-10).toFixed(2)}% (${count}/${questionCount})`;
-      if (isTier5) {
+      if (isTier6) {
+        const usage = series[i].details[key];
+        message += ` · ${usage.input.toLocaleString("en-US")} input tokens · ${usage.output.toLocaleString("en-US")} output tokens including ${usage.reasoning.toLocaleString("en-US")} reasoning · $${usage.cost.toFixed(3)} at list prices`;
+        if (usage.capped) message += ` · ${usage.capped} capped`;
+      } else if (isTier5) {
         const item = series[i];
         const curve = item.stageCurve;
         message = `${name} · ${activeDates[i]} · ${conditionNames[key]} · ${item.stories} stories · ${result.toFixed(2)}%`;
