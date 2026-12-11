@@ -2,6 +2,10 @@
 
 [Explore the benchmark and results on GitHub Pages](https://fluorine.github.io/conlang-reading-bench/).
 
+**How to interpret a comparison.** A useful tier can distinguish models even if no model reaches 100%. Compare answers on the same stories, with identical clues and token budgets. Report the difference in percentage points, token efficiency and unfinished replies separately. The English control helps identify difficulty that persists without the invented grammar.
+
+For future calibration, prioritize differences that hold up on fresh paired stories. Check what each prompt actually determines. Where multiple answers fit the visible text, report those questions separately from uniquely determined questions and from cases the checker could not resolve. Keep original published scores intact. For example, Tier 5 can leave information unresolved before all rules are revealed, while Tier 6 admits one grammar per story.
+
 **Tier 6 · Linked relays (exploratory).** GPT-6.3 Astra high earned **4.22 correct answers per 1,000 total tokens** (24/24) and GPT-6.1 Terra high earned **1.19** (18/24). Terra reached the completion limit on one story. Both scored 18/18 where both finished and 24/24 on English. [Read the comparison, limitations and replication steps](reports/TIER6.md). Regrade both variants offline with `python -m experiments.build_tier6_site --check`.
 
 A small **conlang comprehension benchmark** for language models. Its research task is *machine reading comprehension in procedurally generated constructed languages under progressive grammatical disclosure*. Can a model read a new language, work out who gave what to whom, and track the result? Four short answers score an entire story. Generation and scoring run locally with Python 3.12 and its standard library.
